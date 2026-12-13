@@ -1,0 +1,263 @@
+import { GROUND_TOP_Y, LevelDefinition } from '../LevelManager';
+import {
+  buildStage,
+  createCoinArc,
+  createSecretRoomTiles,
+  enemy,
+} from './levelHelper';
+
+const w2Secret = createSecretRoomTiles(133, 152, 'underground');
+
+export const WORLD_LEVELS: LevelDefinition[] = [
+  // 2-1: BOSQUE DOS CIPÓS
+  buildStage({
+    index: 4,
+    surface: 'forest',
+    overworldWidth: 4160,
+    checkpointX: 2080,
+    goalX: 3960,
+    includeClouds: true,
+    groundProp: 'prop_tree',
+    groundSegments: [
+      { startTileX: 0, endTileX: 28, surface: 'forest' },
+      { startTileX: 33, endTileX: 64, surface: 'forest' },
+      { startTileX: 69, endTileX: 98, surface: 'forest' },
+      { startTileX: 103, endTileX: 129, surface: 'forest' },
+    ],
+    fixedPlatforms: [
+      { x: 460, y: 390, tilesWide: 4 },
+      { x: 880, y: 350, tilesWide: 4 },
+      { x: 1480, y: 320, tilesWide: 4 },
+      { x: 2420, y: 370, tilesWide: 4 },
+      { x: 3340, y: 340, tilesWide: 4 },
+    ],
+    movingPlatforms: [
+      { x: 960, y: 430, endX: 1020, endY: 430, speed: 82, behavior: 'weight_reactive' },
+      { x: 2080, y: 410, endX: 2180, endY: 310, speed: 88, behavior: 'cycle' },
+      { x: 3160, y: 430, endX: 3260, endY: 430, speed: 90, behavior: 'linear' },
+    ],
+    blocks: [
+      { x: 320, y: 384, type: 'question', reward: 'progressive_power' },
+      { x: 520, y: 260, type: 'secret', reward: 'heart' },
+      { x: 1220, y: 384, type: 'question', reward: 'speed_feather' },
+      { x: 1520, y: 200, type: 'question', reward: 'fire_flower' },
+      { x: 2480, y: 240, type: 'coin_block', reward: 'multi_coin' },
+      { x: 3380, y: 220, type: 'question', reward: 'star' },
+    ],
+    pipes: [
+      { x: 1360, y: GROUND_TOP_Y - 32, kind: 'enemy' },
+      { x: 2940, y: GROUND_TOP_Y - 32, kind: 'enemy' },
+    ],
+    collectibles: [
+      ...createCoinArc(480, 345, 3, 32, true),
+      ...createCoinArc(1500, 275, 3, 32, false),
+      { x: 2130, y: 260, kind: 'coin_special' },
+      { x: 2470, y: 325, kind: 'amulet' },
+      ...createCoinArc(3360, 295, 3, 32, true),
+    ],
+    enemies: [
+      enemy(560, 'saltitao', 340, 840),
+      { x: 960, y: 260, kind: 'vespao', patrolMinX: 780, patrolMaxX: 1180 },
+      enemy(1680, 'esporinho', 1520, 1980),
+      enemy(2360, 'carapaca', 2220, 2640),
+      enemy(2760, 'saltitao', 2560, 3060),
+      enemy(3560, 'sombra', 3320, 3840),
+    ],
+  }),
+
+  // 2-2: ÁRVORES GIGANTES (Com Saída Secreta na Copa!)
+  buildStage({
+    index: 5,
+    surface: 'forest',
+    overworldWidth: 4224,
+    checkpointX: 2120,
+    goalX: 4030,
+    secretGoal: { x: 2680, y: 120 },
+    includeClouds: true,
+    groundProp: 'prop_tree',
+    groundSegments: [
+      { startTileX: 0, endTileX: 25, surface: 'forest' },
+      { startTileX: 30, endTileX: 58, surface: 'forest' },
+      { startTileX: 64, endTileX: 94, surface: 'forest' },
+      { startTileX: 100, endTileX: 131, surface: 'forest' },
+    ],
+    fixedPlatforms: [
+      { x: 420, y: 390, tilesWide: 4 },
+      { x: 640, y: 290, tilesWide: 5 },
+      { x: 1200, y: 360, tilesWide: 4 },
+      { x: 1480, y: 260, tilesWide: 4 },
+      { x: 2240, y: 350, tilesWide: 4 },
+      { x: 2480, y: 230, tilesWide: 8 }, // High giant canopy leading to secretGoal
+      { x: 3440, y: 360, tilesWide: 4 },
+    ],
+    movingPlatforms: [
+      { x: 810, y: 430, endX: 920, endY: 430, speed: 88, behavior: 'linear' },
+      { x: 1860, y: 420, endX: 2010, endY: 320, speed: 90, behavior: 'cycle' },
+      { x: 3040, y: 420, endX: 3180, endY: 420, speed: 92, behavior: 'falling' },
+    ],
+    blocks: [
+      { x: 280, y: 384, type: 'question', reward: 'progressive_power' },
+      { x: 690, y: 170, type: 'question', reward: 'fire_flower' },
+      { x: 1240, y: 240, type: 'secret', reward: 'amulet' },
+      { x: 1540, y: 140, type: 'question', reward: 'heart' },
+      { x: 2280, y: 230, type: 'question', reward: 'speed_feather' },
+      { x: 3500, y: 240, type: 'question', reward: 'clock' },
+    ],
+    collectibles: [
+      ...createCoinArc(440, 345, 3, 32, false),
+      ...createCoinArc(670, 245, 3, 32, true),
+      { x: 2540, y: 185, kind: 'coin_special' },
+      { x: 2600, y: 185, kind: 'amulet' },
+      ...createCoinArc(3460, 315, 3, 32, false),
+    ],
+    enemies: [
+      enemy(500, 'saltitao', 320, 760),
+      { x: 1080, y: 240, kind: 'vespao', patrolMinX: 900, patrolMaxX: 1360 },
+      enemy(1560, 'esporinho', 1320, 1800),
+      enemy(2380, 'cascudo', 2160, 2700),
+      { x: 2840, y: 260, kind: 'vespao', patrolMinX: 2680, patrolMaxX: 3120 },
+      enemy(3580, 'carapaca', 3260, 3900),
+    ],
+  }),
+
+  // 2-3: FLORESTA DAS SOMBRAS
+  buildStage({
+    index: 6,
+    surface: 'forest',
+    skyTopColor: '#052e16',
+    skyBottomColor: '#1e1b4b',
+    overworldWidth: 4160,
+    worldWidth: 4864,
+    secretAreaMinX: 4256,
+    checkpointX: 2100,
+    goalX: 3960,
+    groundProp: 'prop_dark_pillar',
+    groundSegments: [
+      { startTileX: 0, endTileX: 28, surface: 'forest' },
+      { startTileX: 33, endTileX: 60, surface: 'underground' },
+      { startTileX: 65, endTileX: 94, surface: 'forest' },
+      { startTileX: 99, endTileX: 129, surface: 'forest' },
+      w2Secret.ground,
+    ],
+    fixedPlatforms: [
+      { x: 460, y: 380, tilesWide: 4 },
+      { x: 1200, y: 350, tilesWide: 4 },
+      { x: 2240, y: 360, tilesWide: 4 },
+      { x: 3400, y: 340, tilesWide: 4 },
+    ],
+    movingPlatforms: [
+      { x: 940, y: 440, endX: 1020, endY: 440, speed: 95, behavior: 'linear' },
+      { x: 1960, y: 420, endX: 2040, endY: 320, speed: 90, behavior: 'cycle' },
+      { x: 3040, y: 430, endX: 3140, endY: 430, speed: 95, behavior: 'weight_reactive' },
+    ],
+    blocks: [
+      { x: 320, y: 384, type: 'question', reward: 'fire_flower' },
+      { x: 500, y: 260, type: 'question', reward: 'speed_feather' },
+      { x: 1250, y: 220, type: 'secret', reward: 'star' },
+      { x: 2290, y: 240, type: 'question', reward: 'heart' },
+      { x: 3450, y: 220, type: 'vanish' },
+      ...w2Secret.blocks,
+      { x: 4520, y: 352, type: 'question', reward: 'fire_flower' },
+    ],
+    pipes: [
+      {
+        x: 1580,
+        y: GROUND_TOP_Y - 32,
+        kind: 'secret_in',
+        targetX: 4360,
+        targetY: GROUND_TOP_Y - 90,
+        targetEnv: 'underground',
+      },
+      {
+        x: 4760,
+        y: GROUND_TOP_Y - 32,
+        kind: 'out',
+        targetX: 2080,
+        targetY: GROUND_TOP_Y - 80,
+        targetEnv: 'underground',
+      },
+    ],
+    hazardBlades: [
+      { x: 1400, y: 480, endX: 1400, endY: 330, speed: 110 },
+      { x: 2740, y: 480, endX: 2920, endY: 480, speed: 125 },
+    ],
+    collectibles: [
+      ...createCoinArc(495, 335, 2, 32, true),
+      { x: 1240, y: 305, kind: 'coin' },
+      { x: 2280, y: 315, kind: 'coin_special' },
+      { x: 3440, y: 295, kind: 'clock' },
+      { x: 4460, y: 465, kind: 'amulet' },
+      { x: 4540, y: 465, kind: 'coin_special' },
+      { x: 4620, y: 465, kind: 'heart' },
+    ],
+    enemies: [
+      enemy(640, 'torreta'),
+      enemy(820, 'sombra', 540, 880),
+      enemy(1480, 'cascudo', 1100, 1520),
+      enemy(2450, 'saltitao', 2150, 2680),
+      enemy(3340, 'sombra', 3200, 3750),
+      enemy(3700, 'torreta'),
+    ],
+  }),
+
+  // 2-4: CASTELO DAS RAÍZES (Chefão 2: Guardião das Raízes - fire_weak)
+  buildStage({
+    index: 7,
+    surface: 'castle',
+    overworldWidth: 3840,
+    checkpointX: 1960,
+    goalX: 3680,
+    boss: {
+      x: 3420,
+      y: GROUND_TOP_Y - 60,
+      arenaMinX: 2880,
+      arenaMaxX: 3560,
+      bossKey: 'boss_w2_roots',
+      name: 'Guardião das Raízes',
+      maxHp: 7,
+      vulnerability: 'fire_weak',
+    },
+    groundSegments: [
+      { startTileX: 0, endTileX: 24, surface: 'castle' },
+      { startTileX: 30, endTileX: 48, surface: 'forest' },
+      { startTileX: 54, endTileX: 70, surface: 'castle' },
+      { startTileX: 76, endTileX: 119, surface: 'castle' },
+    ],
+    fixedPlatforms: [
+      { x: 460, y: 380, tilesWide: 4 },
+      { x: 1180, y: 350, tilesWide: 4 },
+      { x: 2040, y: 360, tilesWide: 4 },
+      { x: 3000, y: 360, tilesWide: 4 },
+      { x: 3320, y: 360, tilesWide: 4 },
+    ],
+    movingPlatforms: [
+      { x: 810, y: 440, endX: 930, endY: 440, speed: 95, behavior: 'linear' },
+      { x: 1570, y: 420, endX: 1700, endY: 350, speed: 95, behavior: 'cycle' },
+      { x: 2290, y: 440, endX: 2390, endY: 440, speed: 95, behavior: 'linear' },
+    ],
+    blocks: [
+      { x: 300, y: 384, type: 'question', reward: 'fire_flower' },
+      { x: 510, y: 260, type: 'question', reward: 'heart' },
+      { x: 1220, y: 230, type: 'question', reward: 'fire_flower' },
+      { x: 2660, y: 384, type: 'question', reward: 'fire_flower' },
+    ],
+    pipes: [{ x: 1060, y: GROUND_TOP_Y - 32, kind: 'enemy' }],
+    hazardBlades: [
+      { x: 640, y: 470, endX: 640, endY: 320, speed: 120 },
+      { x: 2540, y: 470, endX: 2540, endY: 320, speed: 125 },
+    ],
+    collectibles: [
+      { x: 500, y: 335, kind: 'coin' },
+      { x: 1220, y: 305, kind: 'coin_special' },
+      { x: 2080, y: 315, kind: 'clock' },
+      { x: 3040, y: 315, kind: 'coin' },
+      { x: 3360, y: 315, kind: 'coin_special' },
+    ],
+    enemies: [
+      enemy(540, 'saltitao', 360, 740),
+      enemy(1300, 'torreta'),
+      enemy(1860, 'sombra', 1740, 2200),
+      enemy(2520, 'cascudo', 2450, 2800),
+    ],
+  }),
+];

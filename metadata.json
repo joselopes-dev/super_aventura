@@ -1,0 +1,6 @@
+{
+  "name": "Super Aventura",
+  "description": "Jogo de plataforma 2D clássico em pixel art com Phaser 3, física Arcade, inimigos, moedas, blocos secretos e controles para computador e celular.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

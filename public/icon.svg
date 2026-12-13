@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="50%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded App Tile Background -->
+  <rect x="0" y="0" width="512" height="512" rx="96" fill="url(#sky)"/>
+
+  <!-- Distant Hills -->
+  <path d="M0 390 Q120 310 260 390 T512 370 L512 512 L0 512 Z" fill="#15803d"/>
+  <rect x="0" y="424" width="512" height="22" fill="#22c55e"/>
+  <rect x="0" y="446" width="512" height="66" rx="0" fill="#78350f"/>
+
+  <!-- Golden Sun Coin (Top Right) -->
+  <circle cx="404" cy="112" r="46" fill="#78350f"/>
+  <circle cx="404" cy="112" r="38" fill="url(#gold)"/>
+  <rect x="396" y="90" width="16" height="44" rx="4" fill="#fef9c3"/>
+
+  <!-- Hero Cap & Visor Emblem (Center Focal) -->
+  <!-- Outline -->
+  <path d="M116 266 C116 158 184 114 264 114 C340 114 390 164 396 244 L424 256 C434 262 434 286 414 292 L128 292 C116 292 114 278 116 266 Z" fill="#0f172a"/>
+  <!-- Cap Crown -->
+  <path d="M128 262 C130 168 192 128 262 128 C328 128 376 172 382 246 L128 262 Z" fill="url(#cap)"/>
+  <!-- Cap Brim -->
+  <path d="M242 246 L408 256 C418 260 416 278 402 280 L132 280 C124 280 124 262 132 260 Z" fill="#047857"/>
+  <!-- Highlight -->
+  <path d="M168 176 C192 148 236 138 274 142" stroke="#a7f3d0" stroke-width="14" stroke-linecap="round" fill="none"/>
+
+  <!-- Golden Star Emblem on Cap -->
+  <polygon points="256,154 271,186 306,190 280,214 287,248 256,231 225,248 232,214 206,190 241,186" fill="#0f172a" stroke="#0f172a" stroke-width="8" stroke-linejoin="round"/>
+  <polygon points="256,154 271,186 306,190 280,214 287,248 256,231 225,248 232,214 206,190 241,186" fill="url(#gold)"/>
+
+  <!-- Expressive Scarf Accent -->
+  <rect x="138" y="294" width="236" height="44" rx="18" fill="#0f172a"/>
+  <rect x="148" y="302" width="216" height="28" rx="12" fill="#ef4444"/>
+  <rect x="156" y="306" width="120" height="8" rx="4" fill="#fca5a5"/>
+</svg>
